@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Convert String to Uppercase</h1>
+
+    <form action="{{ url_for('works') }}" method="post">
+        <label for="inputString">Enter a string:</label>
+        <input type="text" id="inputString" name="inputString">
+        <input type="submit" value="Convert">
+    </form>
+
+    {% if result %}
+        <p>Converted string: {{ result }}</p>
+    {% endif %}
+
+    <h2>Programming Works</h2>
+    <ul>
+        <li><a href="{{ url_for('circle_area') }}">Area of a Circle</a></li>
+        <li><a href="{{ url_for('triangle_area') }}">Area of a Triangle</a></li>
+        <li><a href="{{ url_for('infix2postfix') }}">Infix → Postfix Converter</a></li>
+    </ul>
+
+{% endblock %}

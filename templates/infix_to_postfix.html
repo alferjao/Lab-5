@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Infix to Postfix Converter</h1>
+
+  <form method="post" action="{{ url_for('infix2postfix') }}">
+    <label for="infix">Enter infix expression:</label><br>
+    <input type="text" id="infix" name="infix" size="60" value="{{ infix or '' }}"><br><br>
+    <input type="submit" value="Convert to Postfix">
+  </form>
+
+  {% if error %}
+    <p style="color: red;">Error: {{ error }}</p>
+  {% endif %}
+
+  {% if result %}
+    <h3>Postfix expression</h3>
+    <p>{{ result }}</p>
+  {% endif %}
+
+  <p><a href="{{ url_for('works') }}">Back to Works</a></p>
+
+{% endblock %}
